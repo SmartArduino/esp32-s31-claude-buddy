@@ -1,0 +1,17 @@
+menu "S31 Buddy"
+
+    config BUDDY_BLE_REQUIRE_ENCRYPTION
+        bool "Require LE Secure Connections bonding (passkey shown on screen)"
+        default y
+        help
+            Marks the Nordic UART characteristics (and the TX CCCD) as
+            encrypted-only. The first GATT access then triggers OS pairing and
+            the 6-digit passkey is displayed on the LCD. Disable only for bench
+            tests with tools that cannot pair.
+
+    config BUDDY_BACKLIGHT_PERCENT
+        int "LCD backlight brightness (percent)"
+        range 10 100
+        default 80
+
+endmenu
