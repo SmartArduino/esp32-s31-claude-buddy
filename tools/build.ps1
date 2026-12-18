@@ -35,7 +35,8 @@ if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE)" }
 . $IdfProfile *> $null
 Push-Location $WorkDir
 try {
-    if (-not (Select-String -Path sdkconfig -Pattern '^CONFIG_IDF_TARGET="esp32s31"' -Quiet -ErrorAction SilentlyContinue)) {
+    $targetOk = (Test-Path sdkconfig) -and (Select-String -Path sdkconfig -Pattern '^CONFIG_IDF_TARGET="esp32s31"' -Quiet)
+    if (-not $targetOk) {
         idf.py --preview set-target esp32s31
         if ($LASTEXITCODE) { throw "set-target failed" }
     }
